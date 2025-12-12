@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma | The Anatomy of Coffee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'coffee-dark': '#2C1810',
+                        'coffee-medium': '#6F4E37',
+                        'coffee-light': '#D2B48C',
+                        'cream': '#F5F5DC',
+                        'gold': '#DAA520',
+                    },
+                    backgroundImage: {
+                        'paper-texture': "url('https://www.transparenttextures.com/patterns/cream-paper.png')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #1a1512;
+            color: #f3e5dc;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1512;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6F4E37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #DAA520;
+        }
+
+        /* Hover Animation for Titles */
+        .text-glow:hover {
+            text-shadow: 0 0 10px rgba(218, 165, 32, 0.5);
+            color: #DAA520;
+            transition: all 0.3s ease;
+        }
+
+        .card-zoom {
+            transition: all 0.5s ease;
+        }
+        .card-zoom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Glassmorphism customized for warm tones */
+        .glass-panel {
+            background: rgba(44, 24, 16, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(218, 165, 32, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        /* Steam animation */
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-20px) scale(1.5); opacity: 0; }
+        }
+        .steam-effect::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: rise 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i class="fas fa-mug-hot text-gold text-2xl"></i>
+                    <span class="font-serif text-2xl font-bold tracking-wider text-cream">AROMA<span class="text-gold">.</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-gold px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#anatomy" class="hover:text-gold px-3 py-2 rounded-md text-sm font-medium transition-colors">Anatomy</a>
+                        <a href="#brands" class="hover:text-gold px-3 py-2 rounded-md text-sm font-medium transition-colors">Roasters</a>
+                        <a href="#configurator" class="bg-gold/10 border border-gold text-gold hover:bg-gold hover:text-coffee-dark px-4 py-2 rounded-full text-sm font-medium transition-all">Craft Your Brew</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image overlay -->
+        <div class="absolute inset-0 z-0">
+            <!-- Aesthetic Coffee Shop / Pour over image -->
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070&auto=format&fit=crop" alt="Coffee Pouring" class="w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1a1512] via-[#1a1512]/60 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-16">
+            <h2 class="text-gold font-sans text-sm tracking-[0.4em] mb-4 uppercase">The Essence of Morning</h2>
+            <h1 class="font-serif text-5xl md:text-8xl font-bold text-cream mb-6 leading-tight">
+                ARTISTRY IN <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cream via-gold to-coffee-medium italic">EVERY DROP</span>
+            </h1>
+            <p class="mt-4 text-xl text-gray-300 max-w-2xl mx-auto font-light italic">
+                From the highlands of Ethiopia to your porcelain cup. Experience the ritual of true brewing.
+            </p>
+            <div class="mt-10 flex flex-col md:flex-row justify-center gap-6">
+                <a href="#anatomy" class="group relative px-8 py-4 bg-cream text-coffee-dark font-bold text-lg rounded-sm overflow-hidden shadow-lg">
+                    <span class="relative z-10">EXPLORE THE CRAFT</span>
+                    <div class="absolute inset-0 bg-gold transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Anatomy Section -->
+    <section id="anatomy" class="py-24 bg-[#1f1915] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4 text-cream">CAFE <span class="text-gold italic">ANATOMY</span></h2>
+                <div class="h-1 w-24 bg-gold mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-400 font-light">Deconstructing the perfect atmosphere.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- The Machine Card -->
+                <div class="glass-panel p-8 rounded-2xl card-zoom group cursor-pointer relative overflow-hidden border-t-4 border-gold">
+                    <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-steam text-6xl text-white"></i>
+                    </div>
+                    <div class="h-48 mb-6 rounded-lg overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1520970014086-2208d157c9e2?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Espresso Machine">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-3 text-cream group-hover:text-gold transition-colors">The Machine</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        The heart of the operation. High pressure meets precise temperature control. The espresso machine extracts the soul of the bean in 25 perfect seconds.
+                    </p>
+                    <ul class="text-xs text-gold font-sans uppercase tracking-wider space-y-2">
+                        <li><i class="fas fa-check mr-2"></i>9 Bar Pressure</li>
+                        <li><i class="fas fa-check mr-2"></i>Dual Boiler System</li>
+                        <li><i class="fas fa-check mr-2"></i>Steam Wand Precision</li>
+                    </ul>
+                </div>
+
+                <!-- The Beans Card -->
+                <div class="glass-panel p-8 rounded-2xl card-zoom group cursor-pointer relative overflow-hidden border-t-4 border-coffee-light">
+                    <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-leaf text-6xl text-white"></i>
+                    </div>
+                    <div class="h-48 mb-6 rounded-lg overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1447933601403-0c60889eeaf6?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Coffee Beans">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-3 text-cream group-hover:text-coffee-light transition-colors">The Roast</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        Alchemy in action. Green beans transform into aromatic gold. Whether a bright light roast or a bold dark roast, the profile dictates the journey.
+                    </p>
+                    <ul class="text-xs text-coffee-light font-sans uppercase tracking-wider space-y-2">
+                        <li><i class="fas fa-check mr-2"></i>Single Origin</li>
+                        <li><i class="fas fa-check mr-2"></i>Small Batch</li>
+                        <li><i class="fas fa-check mr-2"></i>Freshly Ground</li>
+                    </ul>
+                </div>
+
+                <!-- The Atmosphere Card -->
+                <div class="glass-panel p-8 rounded-2xl card-zoom group cursor-pointer relative overflow-hidden border-t-4 border-white">
+                    <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-chair text-6xl text-white"></i>
+                    </div>
+                    <div class="h-48 mb-6 rounded-lg overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Cafe Interior">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-3 text-cream group-hover:text-white transition-colors">The Ambience</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                        A sanctuary for thought. The gentle hum of conversation, the clinking of ceramic, and the aroma of roasted beans create an escape from the mundane.
+                    </p>
+                    <ul class="text-xs text-white font-sans uppercase tracking-wider space-y-2">
+                        <li><i class="fas fa-check mr-2"></i>Acoustic Warmth</li>
+                        <li><i class="fas fa-check mr-2"></i>Minimalist Design</li>
+                        <li><i class="fas fa-check mr-2"></i>Curated Playlist</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section id="brands" class="py-24 bg-[#15100d]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl font-bold mb-12 text-center text-cream">WORLD CLASS <span class="border-b-2 border-gold pb-2 italic text-gold">ROASTERS</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 overflow-hidden rounded-3xl border border-white/5 shadow-2xl">
+                <!-- Blue Bottle -->
+                <div class="group relative h-96 overflow-hidden">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000" alt="Specialty Coffee">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 z-20 bg-gradient-to-t from-black via-black/80 to-transparent">
+                        <h3 class="text-3xl font-serif font-bold mb-2 text-white">BLUE BOTTLE</h3>
+                        <p class="text-sm text-gray-300 mb-6 max-w-md">Pioneers of the third-wave coffee movement. Obsessed with freshness and peak flavor.</p>
+                        <a href="https://bluebottlecoffee.com" target="_blank" class="inline-flex items-center space-x-2 text-cream border border-cream/30 px-6 py-3 hover:bg-cream hover:text-coffee-dark transition-all">
+                            <span>Visit Roastery</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Starbucks Reserve -->
+                <div class="group relative h-96 overflow-hidden">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000" alt="Starbucks Reserve">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 z-20 bg-gradient-to-t from-black via-black/80 to-transparent">
+                        <h3 class="text-3xl font-serif font-bold mb-2 text-white">STARBUCKS RESERVE</h3>
+                        <p class="text-sm text-gray-300 mb-6 max-w-md">The rarest, most extraordinary coffees Starbucks has to offer. A theatrical coffee experience.</p>
+                        <a href="https://www.starbucksreserve.com" target="_blank" class="inline-flex items-center space-x-2 text-cream border border-cream/30 px-6 py-3 hover:bg-cream hover:text-coffee-dark transition-all">
+                            <span>Visit Reserve</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Configurator Section -->
+    <section id="configurator" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 z-0"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <div class="glass-panel p-8 md:p-12 rounded-3xl border-t border-gold/30 shadow-[0_0_50px_-10px_rgba(218,165,32,0.1)]">
+                <div class="text-center mb-10">
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-cream">CRAFT YOUR <span class="text-gold italic">BREW</span></h2>
+                    <p class="text-gray-400 mt-2">Design your morning ritual. We'll have it ready.</p>
+                </div>
+
+                <form id="coffeeForm" onsubmit="handleSubmit(event)" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Bean Selection -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-sans text-gold uppercase tracking-widest">Select Origin</label>
+                            <div class="relative">
+                                <select id="beanInput" class="w-full bg-black/40 border border-white/10 text-cream rounded-none px-4 py-3 focus:border-gold focus:ring-1 focus:ring-gold outline-none appearance-none cursor-pointer font-serif">
+                                    <option value="Ethiopian Yirgacheffe">Ethiopian Yirgacheffe (Floral)</option>
+                                    <option value="Colombian Supremo">Colombian Supremo (Nutty)</option>
+                                    <option value="Sumatra Mandheling">Sumatra Mandheling (Earthy)</option>
+                                    <option value="House Blend">Signature House Blend</option>
+                                </select>
+                                <div class="absolute right-4 top-4 text-xs text-gray-500 pointer-events-none">▼</div>
+                            </div>
+                        </div>
+
+                        <!-- Roast Level Visualization -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-sans text-gold uppercase tracking-widest">Roast Level</label>
+                            <div class="flex items-center space-x-4 bg-black/40 border border-white/10 p-2">
+                                <input type="range" id="roastInput" min="1" max="3" step="1" class="w-full accent-gold cursor-pointer" oninput="updateRoastLabel(this.value)">
+                                <span id="roastLabel" class="text-sm text-cream font-serif min-w-[80px] text-center">Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Details -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-2">
+                            <label class="text-xs font-sans text-gold uppercase tracking-widest">Connoisseur Name</label>
+                            <input type="text" id="nameInput" required placeholder="Jane Doe" class="w-full bg-black/40 border border-white/10 text-cream rounded-none px-4 py-3 focus:border-gold focus:ring-1 focus:ring-gold outline-none placeholder-gray-600 font-serif">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-sans text-gold uppercase tracking-widest">Preferred Milk</label>
+                            <select id="milkInput" class="w-full bg-black/40 border border-white/10 text-cream rounded-none px-4 py-3 focus:border-gold focus:ring-1 focus:ring-gold outline-none appearance-none cursor-pointer font-serif">
+                                <option value="Whole Milk">Whole Dairy Milk</option>
+                                <option value="Oat Milk">Oat Milk (Barista Edition)</option>
+                                <option value="Almond Milk">Almond Milk</option>
+                                <option value="Black">None (Black)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Add-ons -->
+                    <div class="space-y-4">
+                        <label class="text-xs font-sans text-gold uppercase tracking-widest">Refinements</label>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="inline-flex items-center cursor-pointer group">
+                                <input type="checkbox" class="hidden peer">
+                                <span class="px-4 py-2 bg-white/5 text-sm text-gray-400 border border-white/10 transition-all peer-checked:bg-gold peer-checked:text-black peer-checked:border-gold group-hover:border-gold/50">Extra Shot</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer group">
+                                <input type="checkbox" class="hidden peer">
+                                <span class="px-4 py-2 bg-white/5 text-sm text-gray-400 border border-white/10 transition-all peer-checked:bg-gold peer-checked:text-black peer-checked:border-gold group-hover:border-gold/50">Vanilla Bean</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer group">
+                                <input type="checkbox" class="hidden peer">
+                                <span class="px-4 py-2 bg-white/5 text-sm text-gray-400 border border-white/10 transition-all peer-checked:bg-gold peer-checked:text-black peer-checked:border-gold group-hover:border-gold/50">Cinnamon Dust</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-cream text-coffee-dark font-bold font-serif uppercase tracking-widest py-4 hover:bg-gold hover:text-black transition-colors duration-300 shadow-lg mt-6">
+                        Brew My Cup
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#100c0a] border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <span class="font-serif text-2xl font-bold tracking-wider text-cream">AROMA<span class="text-gold">.</span></span>
+            <p class="text-gray-500 text-sm mt-4 font-sans">© 2024 Aroma Experience. Cultivating Coffee Culture.</p>
+            <div class="mt-6 flex justify-center space-x-6 text-gray-400">
+                <a href="#" class="hover:text-gold transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-gold transition-colors"><i class="fab fa-pinterest"></i></a>
+                <a href="#" class="hover:text-gold transition-colors"><i class="fas fa-mug-hot"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script>
+        function updateRoastLabel(value) {
+            const labels = { '1': 'Blonde Roast', '2': 'Medium Roast', '3': 'Dark French Roast' };
+            document.getElementById('roastLabel').textContent = labels[value];
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('nameInput').value;
+            const bean = document.getElementById('beanInput').value;
+            const milk = document.getElementById('milkInput').value;
+
+            // Create a custom modal dynamically
+            const modal = document.createElement('div');
+            modal.innerHTML = `
+                <div class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 backdrop-blur-md">
+                    <div class="bg-[#1f1915] border border-gold p-10 max-w-md w-full text-center relative overflow-hidden shadow-2xl">
+                        <!-- Decorative elements -->
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+                        <div class="absolute -top-10 -right-10 w-20 h-20 bg-gold blur-3xl opacity-20"></div>
+                        
+                        <div class="mb-6 relative inline-block">
+                             <i class="fas fa-mug-hot text-5xl text-gold mb-2 relative z-10"></i>
+                             <div class="steam-effect absolute w-full h-full top-0 left-0"></div>
+                        </div>
+
+                        <h3 class="text-3xl font-serif font-bold text-cream mb-2">Order Confirmed</h3>
+                        <div class="w-16 h-px bg-gold/50 mx-auto mb-4"></div>
+                        
+                        <p class="text-gray-300 mb-6 font-sans leading-relaxed">
+                            Thank you, <span class="text-gold font-bold">${name}</span>.<br>
+                            Your <span class="text-white font-bold">${bean}</span> with <span class="text-white font-bold">${milk}</span> is being crafted with precision.
+                        </p>
+                        
+                        <button onclick="this.closest('.fixed').remove()" class="bg-transparent border border-cream text-cream px-8 py-2 hover:bg-cream hover:text-coffee-dark transition-colors font-sans uppercase text-sm tracking-widest">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal.firstElementChild);
+        }
+
+        // Simple scroll animation observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        });
+
+        // Add fade-in classes to sections
+        document.querySelectorAll('section > div').forEach((el) => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
